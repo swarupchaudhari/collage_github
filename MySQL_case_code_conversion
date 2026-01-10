@@ -1,0 +1,10 @@
+SELECT *,
+    revenue_unit,
+    CASE
+        WHEN revenue_unit = 'B' THEN revenue * 1000        -- Billion → Million
+        WHEN revenue_unit = 'M' THEN revenue               -- Million → Million
+        WHEN revenue_unit = 'K' THEN revenue / 1000        -- Thousand → Million
+        WHEN revenue_unit = 'INR' THEN revenue / 1000000   -- INR → Million
+        ELSE NULL
+    END AS revenue_mln
+FROM sales;
