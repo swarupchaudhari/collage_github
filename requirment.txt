@@ -9,3 +9,6 @@ scipy==1.15.1
 six==1.17.0
 tzdata==2025.1
 urllib3==2.3.0
+
+
+pip install -r requirements.txt
