@@ -1,18 +1,27 @@
-addTodoBtn.addEventListener("click", () => {
-  const todoText = inputTag.value.trim();
-  if (todoText === "") return;
 
-  const todo = {
-    id: todos.length,
+
+addTodoBtn.addEventListener("click", () => {
+  const todoText = inputTag.value;
+
+  // check if the length of todo is greater than 3
+  if (todoText.trim().length < 4) {
+    alert("You cannot add a todo that small!");
+    return;
+  }
+
+  inputTag.value = "";
+
+  let todo = {
+    id: "todo-" + Date.now(),
     title: todoText,
     isCompleted: false
   };
 
   todos.push(todo);
   localStorage.setItem("todos", JSON.stringify(todos));
-  inputTag.value = "";
   populateTodos();
 });
+
 
 function populateTodos() {
   // your existing render logic
